@@ -228,7 +228,7 @@
     <a href="#elektroluudid"><div class="no">01</div><div class="t">Elektrolüüdid</div><div class="d">tugev, nõrk või mitteelektrolüüt</div></a>
     <a href="#dissotsiatsioon"><div class="no">02</div><div class="t">Dissotsiatsioon</div><div class="d">võrrandid ja ioonid õigesti</div></a>
     <a href="#klassid"><div class="no">03</div><div class="t">Oksiid, hape, alus, sool</div><div class="d">tunne valem ühe pilguga ära</div></a>
-    <a href="#test"><div class="no">04</div><div class="t">Enesekontroll</div><div class="d">10 küsimust, vastused kohe näha</div></a>
+    <a href="#test"><div class="no">04</div><div class="t">Enesekontroll</div><div class="d">10 juhuslikku küsimust, igal korral uued</div></a>
   </div>
 </header>
 
@@ -463,11 +463,12 @@
 <!-- 6 TEST -->
 <section id="test">
   <div class="sec-head"><span class="sec-no">06</span><h2>Enesekontroll</h2></div>
-  <p class="sec-sub">Vali vastus, saad kohe teada, kas läks õigesti. Lõpus kolm võrrandit, mida kirjutad ise paberile ja siis kontrollid.</p>
+  <p class="sec-sub">Igal avamisel loositakse sulle 10 uut küsimust suuremast pangast ja vastusevariandid segatakse samuti. Vali vastus, saad kohe teada, kas läks õigesti. Lõpus kolm võrrandit, mida kirjutad ise paberile ja siis kontrollid.</p>
 
   <div class="quiz-top">
     <div class="progress" aria-hidden="true"><i id="progBar"></i></div>
     <div class="score" id="scoreLabel">0 / 10 vastatud</div>
+    <button class="reveal-btn" id="reshuffleBtn" type="button">Uued küsimused</button>
   </div>
 
   <div id="quiz"></div>
@@ -475,7 +476,7 @@
   <div class="card final" id="finalCard">
     <h3 id="finalTitle"></h3>
     <p class="muted" id="finalText"></p>
-    <button class="reset-btn" id="resetBtn" type="button">Tee uuesti</button>
+    <button class="reset-btn" id="resetBtn" type="button">Uued küsimused</button>
   </div>
 
   <h3 style="margin:28px 0 12px;font-size:1.25rem">Kirjuta ise, siis kontrolli</h3>
@@ -631,7 +632,18 @@
   selectSubstance(0);
 
   /* ---------- Quiz ---------- */
-  var questions = [
+  function shuffle(arr){
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  var QUIZ_SIZE = 10;
+  var questionBank = [
+    /* Elektrolüüdid */
     {
       q:"Milline aine on tugev elektrolüüt?",
       opts:["Suhkur, C12H22O11","Naatriumkloriid, NaCl","Äädikhape, CH3COOH","Etanol, C2H5OH"],
@@ -645,6 +657,44 @@
       why:"Suhkur lahustub, aga molekulid jäävad terveks. Ilma vabade ioonideta voolu ei teki."
     },
     {
+      q:"Milline aine on nõrk elektrolüüt?",
+      opts:["Naatriumhüdroksiid, NaOH","Vesinikkloriidhape, HCl","Äädikhape, CH3COOH","Kaaliumkloriid, KCl"],
+      answer:2,
+      why:"Äädikhape laguneb vees ainult osaliselt ioonideks, seega on ta nõrk elektrolüüt."
+    },
+    {
+      q:"Milline aine on mitteelektrolüüt?",
+      opts:["Etanol, C2H5OH","Kaaliumhüdroksiid, KOH","Lämmastikhape, HNO3","Naatriumsulfaat, Na2SO4"],
+      answer:0,
+      why:"Etanol lahustub vees molekulidena ega anna ioone, seega elektrit ei juhi."
+    },
+    {
+      q:"Pirn põleb lahuses heledalt. Mida see näitab?",
+      opts:["Lahuses on vähe ioone","Lahuses on palju vabu ioone","Aine on mitteelektrolüüt","Lahus on kindlasti happeline"],
+      answer:1,
+      why:"Mida rohkem vabu ioone, seda paremini lahus elektrit juhib ja seda heledam on pirn."
+    },
+    {
+      q:"Mida tähendab, et elektrolüüt on tugev?",
+      opts:["Lahus on väga kontsentreeritud","Aine on ohtlik","Aine laguneb vees peaaegu täielikult ioonideks","Aine lahustub kiiresti"],
+      answer:2,
+      why:"Tugev ja nõrk räägivad lagunemise täielikkusest, mitte kontsentratsioonist."
+    },
+    {
+      q:"Milline lahus juhib elektrit kõige paremini?",
+      opts:["Suhkrulahus","Etanoli lahus","NaCl lahus","Destilleeritud vesi"],
+      answer:2,
+      why:"NaCl on tugev elektrolüüt ja annab palju vabu ioone. Suhkur ja etanol ioone ei anna, puhas vesi peaaegu mitte."
+    },
+    {
+      q:"Nõrga elektrolüüdi lahuses on pirn tuhm, sest:",
+      opts:["ioone tekib ainult vähe","molekulid on liiga suured","lahus on liiga külm","vesi neelab elektri"],
+      answer:0,
+      why:"Ainult väike osa molekulidest laguneb ioonideks, ülejäänud jäävad terveks."
+    },
+
+    /* Dissotsiatsioonivõrrandid */
+    {
       q:"Milline on õige dissotsiatsioonivõrrand ainele CaCl2?",
       opts:["CaCl2 → Ca+ + Cl−","CaCl2 → Ca2+ + 2Cl−","CaCl2 → Ca2+ + Cl2−","CaCl2 ⇌ Ca + 2Cl"],
       answer:1,
@@ -656,6 +706,62 @@
       answer:2,
       why:"Nõrk elektrolüüt laguneb osaliselt ja tekib tasakaal, seega nool mõlemale poole."
     },
+    {
+      q:"Milline on väävelhappe dissotsiatsioonivõrrand?",
+      opts:["H2SO4 → H+ + SO4−","H2SO4 → 2H+ + SO4 2−","H2SO4 ⇌ H2 + SO4","H2SO4 → 2H+ + S 2−"],
+      answer:1,
+      why:"Valemis on kaks vesinikku, seega tekib 2H+ ja sulfaatioon SO4 2−."
+    },
+    {
+      q:"Milline on õige võrrand ainele Ba(OH)2?",
+      opts:["Ba(OH)2 → Ba2+ + 2OH−","Ba(OH)2 → Ba+ + OH−","Ba(OH)2 → Ba2+ + OH2−","Ba(OH)2 ⇌ Ba + 2OH"],
+      answer:0,
+      why:"Sulud näitavad kahte OH-rühma, seega tekib 2OH− ja Ba2+."
+    },
+    {
+      q:"Milline on õige võrrand ainele K2SO4?",
+      opts:["K2SO4 → K+ + SO4 2−","K2SO4 → 2K+ + SO4 2−","K2SO4 → K2+ + SO4−","K2SO4 ⇌ 2K + SO4"],
+      answer:1,
+      why:"Indeks 2 kaaliumi juures muutub kordajaks: 2K+. Laengud +2 ja −2 annavad nulli."
+    },
+    {
+      q:"Milline on õige võrrand ainele AlCl3?",
+      opts:["AlCl3 → Al+ + 3Cl−","AlCl3 → Al3+ + Cl3−","AlCl3 → Al3+ + 3Cl−","AlCl3 ⇌ Al + 3Cl"],
+      answer:2,
+      why:"Alumiiniumi laeng on 3+, seega on vaja kolme Cl− iooni."
+    },
+    {
+      q:"Milline on lämmastikhappe dissotsiatsioonivõrrand?",
+      opts:["HNO3 → H+ + NO3−","HNO3 → H+ + N 3−","HNO3 ⇌ H + NO3","HNO3 → 3H+ + NO−"],
+      answer:0,
+      why:"Tugev hape annab H+ ja nitraatiooni NO3−."
+    },
+    {
+      q:"Milline on õige võrrand ainele Na2CO3?",
+      opts:["Na2CO3 → Na+ + CO3 2−","Na2CO3 → 2Na+ + CO3 2−","Na2CO3 → 2Na+ + C 2−","Na2CO3 ⇌ 2Na + CO3"],
+      answer:1,
+      why:"Kaks naatriumi annavad 2Na+ ja karbonaatiooni CO3 2−."
+    },
+    {
+      q:"Milline on õige võrrand ainele NH4Cl?",
+      opts:["NH4Cl → NH4+ + Cl−","NH4Cl → N 3− + 4H+ + Cl−","NH4Cl ⇌ NH3 + HCl","NH4Cl → NH4 2+ + Cl2−"],
+      answer:0,
+      why:"Ammooniumioon NH4+ jääb tervikuna alles ja koos kloriidiooniga Cl−."
+    },
+    {
+      q:"Milline võrrand on nõrga aluse kohta õige?",
+      opts:["NH4OH → NH4+ + OH−","NH4OH ⇌ NH4+ + OH−","NH4OH → N 3− + H2O","Sellele võrrandit ei kirjutata"],
+      answer:1,
+      why:"Ammooniumhüdroksiid on nõrk elektrolüüt, lagunemine on osaline ja nool on ⇌."
+    },
+    {
+      q:"Millisele ainele dissotsiatsioonivõrrandit ei kirjutata?",
+      opts:["NaOH","HCl","Suhkur","KNO3"],
+      answer:2,
+      why:"Suhkur on mitteelektrolüüt, ioone ei teki, seega võrrandit pole."
+    },
+
+    /* Ainete klassid ja nimetused */
     {
       q:"Aine valem on H2SO4. Millisesse klassi see kuulub?",
       opts:["Oksiid","Hape","Alus","Sool"],
@@ -675,11 +781,111 @@
       why:"Metall K koos happejäägiga CO3 on sool: kaaliumkarbonaat."
     },
     {
+      q:"Aine valem on CO2. Millisesse klassi see kuulub ja mis on ta nimi?",
+      opts:["Sool, süsinikkarbonaat","Oksiid, süsinikdioksiid","Hape, süsihape","Alus, süsinikhüdroksiid"],
+      answer:1,
+      why:"Element koos hapnikuga on oksiid. Kaks hapnikku annab eesliite di-: süsinikdioksiid."
+    },
+    {
+      q:"Aine valem on MgO. Millisesse klassi see kuulub?",
+      opts:["Oksiid","Hape","Alus","Sool"],
+      answer:0,
+      why:"Metall koos hapnikuga ja ilma OH-rühmata on oksiid: magneesiumoksiid."
+    },
+    {
+      q:"CH3COOH on hape, kuigi valem ei alga H-ga. Miks?",
+      opts:["Sest ta sisaldab hapnikku","Sest happeline H on lõpus COOH-rühmas","Sest ta on orgaaniline aine","See ei ole hape, vaid sool"],
+      answer:1,
+      why:"Äädikhappe vesinik, mis ioonina eraldub, asub valemi lõpus COOH-rühmas."
+    },
+    {
+      q:"H2O kuulub millisesse klassi?",
+      opts:["Hape","Alus","Oksiid","Sool"],
+      answer:2,
+      why:"Vesi on vesiniku oksiid, mitte hape, kuigi valem algab H-ga."
+    },
+    {
+      q:"Aine valem on NH4NO3. Millisesse klassi see kuulub?",
+      opts:["Hape","Alus","Oksiid","Sool"],
+      answer:3,
+      why:"Ammooniumioon koos happejäägiga NO3 on sool: ammooniumnitraat."
+    },
+    {
+      q:"Kuidas nimetatakse ainet Fe2O3?",
+      opts:["Raudoksiid","Raud(II)oksiid","Raud(III)oksiid","Diraudtrioksiid"],
+      answer:2,
+      why:"Raua laeng selles ühendis on 3+, seega märgitakse sulgudes (III)."
+    },
+    {
+      q:"Milline paar on õigesti nimetatud?",
+      opts:["CO2 on süsinikmonooksiid ja NaCl on naatriumkloriid","CO2 on süsinikdioksiid ja Fe2O3 on raud(III)oksiid","HCl on vesinikkloriid ja KOH on kaaliumoksiid","CaO on kaltsiumhüdroksiid ja H2O on hape"],
+      answer:1,
+      why:"Mittemetalli oksiidis kasutatakse eesliidet di-, ja raua oksüdatsiooniaste märgitakse sulgudes: raud(III)oksiid."
+    },
+    {
+      q:"Kuidas nimetatakse ainet NaOH?",
+      opts:["Naatriumoksiid","Naatriumhüdroksiid","Naatriumhape","Naatriumkloriid"],
+      answer:1,
+      why:"Metall koos OH-rühmaga on hüdroksiid: naatriumhüdroksiid."
+    },
+    {
+      q:"Milline aine on sool?",
+      opts:["HNO3","CuSO4","SO3","KOH"],
+      answer:1,
+      why:"CuSO4 on metall koos happejäägiga: vask(II)sulfaat, sool."
+    },
+
+    /* Happejäägid */
+    {
       q:"Kuidas nimetatakse iooni SO3 2−?",
       opts:["Sulfaat","Sulfit","Sulfiid","Vääveloksiid"],
       answer:1,
       why:"Kolm hapnikku annab lõpu -iit, seega sulfit. Sulfaat on SO4 2− ja sulfiid on S2−."
     },
+    {
+      q:"Ioon NO3− on:",
+      opts:["nitriit","nitraat","nitriid","lämmastikoksiid"],
+      answer:1,
+      why:"NO3− tuleb lämmastikhappest HNO3 ja on nitraat, lõpuga -aat."
+    },
+    {
+      q:"Lõpp -iid happejäägi nimes näitab, et:",
+      opts:["jäägis on palju hapnikku","jäägis hapnikku ei ole","jääk on nõrk hape","jäägi laeng on 2−"],
+      answer:1,
+      why:"Kloriid, bromiid ja sulfiid on hapnikuta hapete jäägid, lõpuga -iid."
+    },
+    {
+      q:"Milline on fosfaatiooni valem ja laeng?",
+      opts:["PO4 3−","PO3 2−","P 3−","HPO4−"],
+      answer:0,
+      why:"Fosfaat on PO4 3− ja tuleb fosforhappest H3PO4."
+    },
+    {
+      q:"Ioon CO3 2− on:",
+      opts:["karbiid","karbonaat","süsinikoksiid","atsetaat"],
+      answer:1,
+      why:"CO3 2− on karbonaat ja tuleb süsihappest H2CO3."
+    },
+    {
+      q:"Sulfaat ja sulfit erinevad selle poolest, et:",
+      opts:["sulfaadil on üks hapnik rohkem","sulfitil on üks hapnik rohkem","nende laengud on erinevad","sulfaat ei sisalda väävlit"],
+      answer:0,
+      why:"Sulfaat on SO4 2− ja sulfit on SO3 2−. Laeng on mõlemal 2−."
+    },
+    {
+      q:"Ioon CH3COO− on:",
+      opts:["karbonaat","atsetaat ehk etanaat","kloriid","nitraat"],
+      answer:1,
+      why:"CH3COO− on äädikhappe jääk: atsetaat ehk etanaat."
+    },
+    {
+      q:"Milline happejääk tuleb happest HCl?",
+      opts:["ClO3−","Cl−","Cl2−","OH−"],
+      answer:1,
+      why:"Vesinikkloriidhappe jääk on kloriidioon Cl−."
+    },
+
+    /* Ioonid ja valemi koostamine */
     {
       q:"Milline on naatriumsulfaadi valem?",
       opts:["NaSO4","Na2SO4","Na(SO4)2","Na2SO3"],
@@ -687,17 +893,91 @@
       why:"Na laeng on +1 ja SO4 laeng on 2−, seega on vaja kahte naatriumi: Na2SO4."
     },
     {
-      q:"Milline paar on õigesti nimetatud?",
-      opts:["CO2 on süsinikmonooksiid ja NaCl on naatriumkloriid","CO2 on süsinikdioksiid ja Fe2O3 on raud(III)oksiid","HCl on vesinikkloriid ja KOH on kaaliumoksiid","CaO on kaltsiumhüdroksiid ja H2O on hape"],
+      q:"Milline on kaltsiumkloriidi valem?",
+      opts:["CaCl","CaCl2","Ca2Cl","Ca(Cl)3"],
       answer:1,
-      why:"Mittemetalli oksiidis kasutatakse eesliidet di-, ja raua oksüdatsiooniaste märgitakse sulgudes: raud(III)oksiid."
+      why:"Ca laeng on 2+ ja Cl laeng on 1−, seega on vaja kahte kloriidi: CaCl2."
+    },
+    {
+      q:"Milline on alumiiniumsulfaadi valem?",
+      opts:["AlSO4","Al2(SO4)3","Al3(SO4)2","Al(SO4)3"],
+      answer:1,
+      why:"Al on 3+ ja SO4 on 2−. Laengud ristuvad: 2 alumiiniumi ja 3 sulfaati."
+    },
+    {
+      q:"Milline on kaaliumkarbonaadi valem?",
+      opts:["KCO3","K2CO3","K(CO3)2","K2CO2"],
+      answer:1,
+      why:"CO3 laeng on 2− ja K laeng on +1, seega on vaja kahte kaaliumi: K2CO3."
+    },
+    {
+      q:"Milline on raud(III)oksiidi valem?",
+      opts:["FeO","Fe2O3","Fe3O2","FeO3"],
+      answer:1,
+      why:"Fe on 3+ ja O on 2−, laengud ristuvad indeksiteks: Fe2O3."
+    },
+    {
+      q:"Milline on ammooniumsulfaadi valem?",
+      opts:["NH4SO4","(NH4)2SO4","NH4(SO4)2","(NH4)2SO3"],
+      answer:1,
+      why:"NH4 laeng on +1 ja SO4 laeng on 2−, seega on vaja kahte ammooniumi rühma sulgudes."
+    },
+    {
+      q:"Milline on magneesiumhüdroksiidi valem?",
+      opts:["MgOH","Mg(OH)2","Mg2OH","MgO2H2"],
+      answer:1,
+      why:"Mg on 2+ ja OH on 1−, seega on vaja kahte OH-rühma sulgudes: Mg(OH)2."
+    },
+    {
+      q:"Milline on vask(II)sulfaadi valem?",
+      opts:["Cu2SO4","CuSO4","Cu(SO4)2","CuS"],
+      answer:1,
+      why:"Cu on 2+ ja SO4 on 2−, laengud tasakaalustavad teineteist ühekaupa: CuSO4."
+    },
+    {
+      q:"Millise iooni laeng on 3+?",
+      opts:["Ca2+","Na+","Al3+","NH4+"],
+      answer:2,
+      why:"Alumiiniumioon on Al3+. Kaltsium on 2+, naatrium ja ammoonium on 1+."
+    },
+    {
+      q:"Milliseid ioone annavad alused vees?",
+      opts:["H+ ioone","OH− ioone","O2− ioone","Metalliioone ainult"],
+      answer:1,
+      why:"Alused dissotsieeruvad metalliiooniks ja hüdroksiidiooniks OH−."
+    },
+    {
+      q:"Milliseid ioone annavad happed vees?",
+      opts:["OH− ioone","H+ ioone","Happejäägi ioone ainult","Ioone ei teki"],
+      answer:1,
+      why:"Happed annavad vesinikioone H+ koos happejäägi iooniga."
     }
   ];
+
+  var questions = [];
+
+  function pickQuestions(){
+    questions = shuffle(questionBank).slice(0, QUIZ_SIZE).map(function(item){
+      var tagged = item.opts.map(function(text, i){
+        return { text: text, correct: i === item.answer };
+      });
+      tagged = shuffle(tagged);
+      var ans = 0;
+      tagged.forEach(function(o, i){ if (o.correct) ans = i; });
+      return {
+        q: item.q,
+        opts: tagged.map(function(o){ return o.text; }),
+        answer: ans,
+        why: item.why
+      };
+    });
+  }
 
   var quizEl = document.getElementById("quiz");
   var answered = 0, correctCount = 0;
 
   function renderQuiz(){
+    pickQuestions();
     quizEl.innerHTML = "";
     answered = 0; correctCount = 0;
     updateScore();
@@ -776,14 +1056,17 @@
     card.classList.add("show");
   }
 
-  document.getElementById("resetBtn").addEventListener("click", function(){
+  function freshSet(scroll){
     renderQuiz();
-    document.getElementById("test").scrollIntoView({behavior: reduced ? "auto" : "smooth"});
-  });
+    if (typeof renderWriteTasks === "function") renderWriteTasks();
+    if (scroll) document.getElementById("test").scrollIntoView({behavior: reduced ? "auto" : "smooth"});
+  }
+  document.getElementById("resetBtn").addEventListener("click", function(){ freshSet(true); });
+  document.getElementById("reshuffleBtn").addEventListener("click", function(){ freshSet(false); });
   renderQuiz();
 
   /* ---------- Write-it-yourself tasks ---------- */
-  var tasks = [
+  var taskPool = [
     {
       q:"Kirjuta kaaliumhüdroksiidi dissotsiatsioonivõrrand.",
       a:'KOH <span class="arr">→</span> K<sup>+</sup> + OH<sup>−</sup><small>tugev alus, nool üks suund</small>'
@@ -795,38 +1078,67 @@
     {
       q:"Nimeta ained: MgO; HNO3; Na2CO3. Ütle ka iga aine klass.",
       a:'MgO magneesiumoksiid, oksiid; HNO<sub>3</sub> lämmastikhape, hape; Na<sub>2</sub>CO<sub>3</sub> naatriumkarbonaat, sool'
+    },
+    {
+      q:"Kirjuta kaltsiumnitraadi Ca(NO3)2 dissotsiatsioonivõrrand.",
+      a:'Ca(NO<sub>3</sub>)<sub>2</sub> <span class="arr">→</span> Ca<sup>2+</sup> + 2NO<sub>3</sub><sup>−</sup><small>kaks nitraatiooni, laengute summa null</small>'
+    },
+    {
+      q:"Kirjuta äädikhappe dissotsiatsioonivõrrand ja ütle, kas ta on tugev või nõrk elektrolüüt.",
+      a:'CH<sub>3</sub>COOH <span class="arr">⇌</span> H<sup>+</sup> + CH<sub>3</sub>COO<sup>−</sup><small>nõrk elektrolüüt, nool mõlemale poole</small>'
+    },
+    {
+      q:"Koosta valemid nimetuste järgi: baariumkloriid; kaaliumsulfaat; raud(II)oksiid.",
+      a:'BaCl<sub>2</sub>; K<sub>2</sub>SO<sub>4</sub>; FeO<small>iga valemi laengute summa peab olema null</small>'
+    },
+    {
+      q:"Nimeta ained: SO3; H2CO3; NH4Cl. Ütle ka iga aine klass.",
+      a:'SO<sub>3</sub> vääveltrioksiid, oksiid; H<sub>2</sub>CO<sub>3</sub> süsihape, hape; NH<sub>4</sub>Cl ammooniumkloriid, sool'
+    },
+    {
+      q:"Kirjuta naatriumkarbonaadi Na2CO3 dissotsiatsioonivõrrand.",
+      a:'Na<sub>2</sub>CO<sub>3</sub> <span class="arr">→</span> 2Na<sup>+</sup> + CO<sub>3</sub><sup>2−</sup><small>indeks 2 naatriumi juures muutub kordajaks</small>'
+    },
+    {
+      q:"Koosta valemid nimetuste järgi: kaltsiumhüdroksiid; alumiiniumoksiid; naatriumnitraat.",
+      a:'Ca(OH)<sub>2</sub>; Al<sub>2</sub>O<sub>3</sub>; NaNO<sub>3</sub><small>OH-rühm ja teised rühmad vajadusel sulgudesse</small>'
     }
   ];
 
   var writeEl = document.getElementById("writeTasks");
-  tasks.forEach(function(t, i){
-    var card = document.createElement("div");
-    card.className = "q";
-    var no = document.createElement("div");
-    no.className = "qno";
-    no.textContent = "Ülesanne " + (i + 1);
-    var qt = document.createElement("div");
-    qt.className = "qtext";
-    qt.textContent = t.q;
-    var btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "reveal-btn";
-    btn.textContent = "Näita vastust";
-    btn.setAttribute("aria-expanded", "false");
-    var ans = document.createElement("div");
-    ans.className = "answer eq";
-    ans.innerHTML = t.a;
-    btn.addEventListener("click", function(){
-      var open = ans.classList.toggle("show");
-      btn.textContent = open ? "Peida vastus" : "Näita vastust";
-      btn.setAttribute("aria-expanded", open ? "true" : "false");
+
+  function renderWriteTasks(){
+    writeEl.innerHTML = "";
+    shuffle(taskPool).slice(0, 3).forEach(function(t, i){
+      var card = document.createElement("div");
+      card.className = "q";
+      var no = document.createElement("div");
+      no.className = "qno";
+      no.textContent = "Ülesanne " + (i + 1);
+      var qt = document.createElement("div");
+      qt.className = "qtext";
+      qt.textContent = t.q;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "reveal-btn";
+      btn.textContent = "Näita vastust";
+      btn.setAttribute("aria-expanded", "false");
+      var ans = document.createElement("div");
+      ans.className = "answer eq";
+      ans.innerHTML = t.a;
+      btn.addEventListener("click", function(){
+        var open = ans.classList.toggle("show");
+        btn.textContent = open ? "Peida vastus" : "Näita vastust";
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      card.appendChild(no);
+      card.appendChild(qt);
+      card.appendChild(btn);
+      card.appendChild(ans);
+      writeEl.appendChild(card);
     });
-    card.appendChild(no);
-    card.appendChild(qt);
-    card.appendChild(btn);
-    card.appendChild(ans);
-    writeEl.appendChild(card);
-  });
+  }
+  renderWriteTasks();
 })();
 </script>
 </body>
