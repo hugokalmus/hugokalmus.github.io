@@ -107,6 +107,79 @@
   .rule h3{color:var(--lime)}
   .rule p{font-weight:600;margin:0}
 
+  /* decision tree */
+  .decision{
+    background:var(--surface);border:2px solid color-mix(in srgb, var(--lime) 62%, var(--line));
+    border-radius:20px;padding:22px;margin-bottom:14px;
+  }
+  .decision-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .decision-head h3{font-size:clamp(1.35rem,3.5vw,1.8rem);line-height:1.15;margin:0;max-width:22ch}
+  .memorize{
+    flex:0 0 auto;background:var(--lime);color:var(--lime-ink);border-radius:999px;
+    padding:8px 14px;font-weight:900;font-size:.88rem;
+  }
+  .decision-intro{color:var(--muted);font-weight:500;margin:10px 0 4px;max-width:68ch}
+  .flow{margin-top:8px}
+  .step{
+    position:relative;display:grid;grid-template-columns:46px minmax(0,1fr);gap:16px;
+    padding:20px 0;
+  }
+  .step + .step{border-top:1px solid var(--line)}
+  .step:not(:last-child)::before{
+    content:"";position:absolute;left:22px;top:72px;bottom:-4px;width:2px;
+    background:color-mix(in srgb, var(--lime) 45%, transparent);
+  }
+  .step-no{
+    position:relative;z-index:1;width:46px;height:46px;border-radius:50%;
+    display:grid;place-items:center;background:var(--lime);color:var(--lime-ink);
+    font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:1.15rem;
+  }
+  .step-main{min-width:0}
+  .step-q{font-size:1.22rem;font-weight:900;line-height:1.2;margin:4px 0 5px}
+  .step-how{color:var(--muted);font-weight:500;margin:0}
+  .step-how strong{color:var(--ink)}
+  .formula-row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 2px}
+  .formula-chip{
+    font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:1rem;
+    background:var(--surface2);border:1.5px solid var(--line);border-radius:11px;padding:8px 12px;
+  }
+  .formula-chip.key{border-color:color-mix(in srgb, var(--lime) 70%, var(--line));color:var(--lime)}
+  .branches{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:14px}
+  .branches.one{grid-template-columns:minmax(0,1fr)}
+  @media(max-width:640px){.branches{grid-template-columns:minmax(0,1fr)}}
+  .branch{border-radius:14px;padding:13px 15px;font-weight:600;min-width:0;overflow-wrap:anywhere}
+  .branch .yn{
+    display:inline-block;font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:.78rem;
+    text-transform:uppercase;letter-spacing:.06em;border-radius:7px;padding:3px 8px;margin-right:8px;vertical-align:2px;
+  }
+  .branch.yes{background:var(--lime);color:var(--lime-ink)}
+  .branch.yes .yn{background:var(--lime-ink);color:var(--lime)}
+  .branch.no{background:var(--surface2);border:1.5px solid var(--line);color:var(--ink)}
+  .branch.no .yn{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+  .branch.weak-branch{background:color-mix(in srgb, var(--amber) 18%, var(--surface));border:1.5px solid color-mix(in srgb, var(--amber) 65%, var(--line))}
+  .branch.weak-branch .yn{background:var(--amber);color:#4d3405}
+  .branch.non-branch{background:var(--bg);border:1.5px dashed var(--muted);color:var(--ink)}
+  .branch.non-branch .yn{background:var(--surface2);color:var(--muted);border:1px solid var(--line)}
+  .verdict{font-weight:900;text-transform:uppercase;letter-spacing:.03em}
+  .remember{
+    background:var(--lime);color:var(--lime-ink);border-radius:15px;padding:16px 18px;
+    font-weight:700;margin-top:6px;
+  }
+  .remember strong{font-weight:900}
+  .solubility{
+    border:1.5px dashed var(--amber);border-radius:18px;padding:20px;margin-bottom:14px;
+    background:color-mix(in srgb, var(--amber) 8%, var(--surface));
+  }
+  .solubility h3{font-size:1.25rem}
+  .solubility .lead{color:var(--muted);font-weight:500;max-width:70ch}
+  .solubility .lead strong{color:var(--ink)}
+  .sol-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+  @media(max-width:820px){.sol-grid{grid-template-columns:minmax(0,1fr)}}
+  .sol-card{background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:15px 16px;min-width:0}
+  .sol-card .formula{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:1.15rem;color:var(--lime)}
+  .sol-card .sol-verdict{font-weight:900;margin:6px 0 5px}
+  .sol-card p{color:var(--muted);font-weight:500;margin:0}
+
   /* lab simulator */
   .lab{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;align-items:stretch}
   @media(max-width:820px){.lab{grid-template-columns:1fr}}
@@ -225,7 +298,7 @@
   <h1>Kolm asja <span class="hl">selgeks</span> ja oled valmis</h1>
   <p class="lede">Elektrolüüdid ja dissotsiatsioon, ainete klasside äratundmine valemi järgi ning nimetused. Lühidalt, näidetega, lõpus enesekontroll.</p>
   <div class="map">
-    <a href="#elektroluudid"><div class="no">01</div><div class="t">Elektrolüüdid</div><div class="d">tugev, nõrk või mitteelektrolüüt</div></a>
+    <a href="#elektroluudid"><div class="no">01</div><div class="t">Elektrolüüdid</div><div class="d">otsustuspuu: tugev, nõrk või mitteelektrolüüt</div></a>
     <a href="#dissotsiatsioon"><div class="no">02</div><div class="t">Dissotsiatsioon</div><div class="d">võrrandid ja ioonid õigesti</div></a>
     <a href="#klassid"><div class="no">03</div><div class="t">Oksiid, hape, alus, sool</div><div class="d">tunne valem ühe pilguga ära</div></a>
     <a href="#test"><div class="no">04</div><div class="t">Enesekontroll</div><div class="d">10 juhuslikku küsimust, igal korral uued</div></a>
@@ -235,7 +308,109 @@
 <!-- 1 ELEKTROLÜÜDID -->
 <section id="elektroluudid">
   <div class="sec-head"><span class="sec-no">01</span><h2>Elektrolüüdid</h2></div>
-  <p class="sec-sub">Põhiidee: elekter liigub lahuses ainult siis, kui seal on <strong>vabu ioone</strong>. Mida rohkem ioone, seda paremini lahus elektrit juhib ja seda heledamalt pirn põleb.</p>
+  <p class="sec-sub">Põhiidee: elekter liigub lahuses ainult siis, kui seal on <strong>vabu ioone</strong>. Mida rohkem ioone, seda paremini lahus elektrit juhib ja seda heledamalt pirn põleb. Alusta alati otsustuspuust.</p>
+
+  <div class="decision" aria-label="Otsustuspuu: kas aine on tugev, nõrk või mitteelektrolüüt">
+    <div class="decision-head">
+      <h3>Kuidas tean, kas tugev või nõrk?</h3>
+      <span class="memorize">Pähe ainult 6 + 4</span>
+    </div>
+    <p class="decision-intro">Käi sammud alati samas järjekorras läbi. Niipea kui saad vastuse, peatu. Pähe õppida on ainult <strong>6 tugevat hapet</strong> ja <strong>4 tugevat alust</strong>, ülejäänu on loogika.</p>
+
+    <div class="flow">
+      <div class="step">
+        <div class="step-no" aria-hidden="true">1</div>
+        <div class="step-main">
+          <div class="step-q">Kas see on sool?</div>
+          <p class="step-how">Tunnus: <strong>metall + happejääk</strong>. Ka <span class="f">NaNO<sub>3</sub></span> ja <span class="f">K<sub>3</sub>PO<sub>4</sub></span> on soolad, seega tugevad, kuigi nende happejääk tuleb happest.</p>
+          <div class="formula-row" aria-label="Soolade näited">
+            <span class="formula-chip">NaCl</span>
+            <span class="formula-chip">KNO<sub>3</sub></span>
+            <span class="formula-chip">CaSO<sub>4</sub></span>
+            <span class="formula-chip">NaNO<sub>3</sub></span>
+            <span class="formula-chip">K<sub>3</sub>PO<sub>4</sub></span>
+          </div>
+          <div class="branches">
+            <div class="branch yes"><span class="yn">Jah</span><span class="verdict">Tugev.</span> Valmis, edasi ei pea mõtlema.</div>
+            <div class="branch no"><span class="yn">Ei</span>Mine sammu 2 juurde ↓</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-no" aria-hidden="true">2</div>
+        <div class="step-main">
+          <div class="step-q">Kas see on hape?</div>
+          <p class="step-how">Tunnus: valem <strong>algab H-ga</strong>. Siis küsi: kas ta on üks neist kuuest? Meelde aitab jätta: <span class="f">HCl, HBr, HI</span> on kolm halogeenihapet ja <span class="f">HF</span> on nõrk erand.</p>
+          <div class="formula-row" aria-label="Kuus tugevat hapet">
+            <span class="formula-chip key">HCl</span>
+            <span class="formula-chip key">HBr</span>
+            <span class="formula-chip key">HI</span>
+            <span class="formula-chip key">HNO<sub>3</sub></span>
+            <span class="formula-chip key">H<sub>2</sub>SO<sub>4</sub></span>
+            <span class="formula-chip key">HClO<sub>4</sub></span>
+          </div>
+          <div class="branches">
+            <div class="branch yes"><span class="yn">Jah</span>Üks kuuest, seega <span class="verdict">tugev</span>.</div>
+            <div class="branch weak-branch"><span class="yn">Ei</span><span class="verdict">Nõrk.</span> Kõik ülejäänud happed on nõrgad, näiteks <span class="f">HF; H<sub>3</sub>PO<sub>4</sub>; CH<sub>3</sub>COOH; H<sub>2</sub>CO<sub>3</sub></span>.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-no" aria-hidden="true">3</div>
+        <div class="step-main">
+          <div class="step-q">Kas see on alus?</div>
+          <p class="step-how">Tunnus: valem <strong>lõpeb OH-ga</strong>. Siis küsi: kas ta on üks neist neljast?</p>
+          <div class="formula-row" aria-label="Neli tugevat alust">
+            <span class="formula-chip key">NaOH</span>
+            <span class="formula-chip key">KOH</span>
+            <span class="formula-chip key">Ca(OH)<sub>2</sub></span>
+            <span class="formula-chip key">Ba(OH)<sub>2</sub></span>
+          </div>
+          <div class="branches">
+            <div class="branch yes"><span class="yn">Jah</span>Üks neljast, seega <span class="verdict">tugev</span>.</div>
+            <div class="branch weak-branch"><span class="yn">Ei</span><span class="verdict">Nõrk.</span> Ka <span class="f">NH<sub>3</sub></span> ja <span class="f">NH<sub>4</sub>OH</span> on nõrgad, samuti näiteks <span class="f">Fe(OH)<sub>3</sub></span> ja <span class="f">Cu(OH)<sub>2</sub></span>.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-no" aria-hidden="true">4</div>
+        <div class="step-main">
+          <div class="step-q">Ei ole sool, hape ega alus?</div>
+          <p class="step-how">Näiteks suhkur, alkohol või <span class="f">O<sub>2</sub></span>. Selline aine ioone ei anna.</p>
+          <div class="branches one">
+            <div class="branch non-branch"><span class="yn">Siis</span><span class="verdict">Mitteelektrolüüt.</span> Pirn ei põle.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="remember"><strong>Ainus päheõppimine:</strong> 6 tugevat hapet ja 4 tugevat alust. Sool on tugev; ülejäänud happed ja alused on nõrgad; muu on mitteelektrolüüt.</div>
+  </div>
+
+  <div class="solubility">
+    <h3>Lahustuvus ei ole tugevus</h3>
+    <p class="lead"><strong>Lahustuvus</strong> ütleb, kui palju ainet üldse vette ära lahustub. <strong>Tugevus</strong> ütleb, kui palju sellest lahustunud osast ioonideks laguneb. Lahustuvustabel ei otsusta, kas aine on tugev või nõrk.</p>
+    <div class="sol-grid">
+      <div class="sol-card">
+        <div class="formula">Ca(OH)<sub>2</sub></div>
+        <div class="sol-verdict">Vaevu lahustuv, aga tugev</div>
+        <p>See väike osa, mis lahustub, laguneb täielikult ioonideks.</p>
+      </div>
+      <div class="sol-card">
+        <div class="formula">CH<sub>3</sub>COOH</div>
+        <div class="sol-verdict">Lahustub hästi, aga nõrk</div>
+        <p>Äädikhape seguneb veega igas vahekorras, kuid peaaegu kõik jääb molekulideks.</p>
+      </div>
+      <div class="sol-card">
+        <div class="formula">BaSO<sub>4</sub></div>
+        <div class="sol-verdict">Lahustumatu, ioone peaaegu pole</div>
+        <p>Pirn ei põle mitte sellepärast, et ta nõrk oleks, vaid sellepärast, et teda lahuses peaaegu ei ole.</p>
+      </div>
+    </div>
+  </div>
 
   <div class="lab">
     <div class="beaker-zone">
@@ -512,6 +687,8 @@
   <div class="sec-head"><span class="sec-no">07</span><h2>Viimase hetke kontrollnimekiri</h2></div>
   <p class="sec-sub">Kui oskad iga punkti ilma vaatamata öelda, oled valmis.</p>
   <div class="checklist">
+    <div class="item"><span class="box" aria-hidden="true"></span><span>Käin otsustuspuu läbi: sool on tugev; hape on tugev ainult siis, kui ta on üks kuuest; alus on tugev ainult siis, kui ta on üks neljast; muu on mitteelektrolüüt</span></div>
+    <div class="item"><span class="box" aria-hidden="true"></span><span>Tean peast 6 tugevat hapet ja 4 tugevat alust ning seletan, miks lahustuvus ei ole tugevus</span></div>
     <div class="item"><span class="box" aria-hidden="true"></span><span>Seletan, miks tugev elektrolüüt juhib elektrit hästi ja mitteelektrolüüt üldse mitte</span></div>
     <div class="item"><span class="box" aria-hidden="true"></span><span>Kirjutan dissotsiatsioonivõrrandi soolale, happele ja alusele, laengud ja kordajad õiged</span></div>
     <div class="item"><span class="box" aria-hidden="true"></span><span>Tean, millal kasutan noolt → ja millal noolt ⇌</span></div>
@@ -716,6 +893,49 @@
       opts:["ioone tekib ainult vähe","molekulid on liiga suured","lahus on liiga külm","vesi neelab elektri"],
       answer:0,
       why:"Ainult väike osa molekulidest laguneb ioonideks, ülejäänud jäävad terveks."
+    },
+
+    {
+      q:"NaNO3 on tugev või nõrk elektrolüüt?",
+      opts:["Nõrk, sest HNO3 on hape","Tugev, sest NaNO3 on sool","Mitteelektrolüüt","Nõrk, sest ta sisaldab hapnikku"],
+      answer:1,
+      why:"NaNO3 on sool. Otsustuspuu esimene samm ütleb: sool on tugev, valmis."
+    },
+    {
+      q:"K3PO4 on tugev või nõrk elektrolüüt?",
+      opts:["Nõrk, sest H3PO4 on nõrk hape","Tugev, sest K3PO4 on sool","Mitteelektrolüüt","Seda ei saa teada"],
+      answer:1,
+      why:"Kuigi fosforhape H3PO4 on nõrk, on tema sool K3PO4 tugev elektrolüüt. Sool laguneb täielikult ioonideks."
+    },
+    {
+      q:"H3PO4 on tugev või nõrk hape?",
+      opts:["Tugev, sest tal on kolm vesinikku","Nõrk, sest ta ei ole kuue tugeva happe seas","Mitteelektrolüüt","Tugev, sest ta sisaldab hapnikku"],
+      answer:1,
+      why:"Tugevad happed on ainult HCl, HBr, HI, HNO3, H2SO4 ja HClO4. H3PO4 ei ole nende seas, seega on ta nõrk."
+    },
+    {
+      q:"Milline neist hapetest on nõrk?",
+      opts:["HCl","HBr","HF","HI"],
+      answer:2,
+      why:"HCl, HBr ja HI on tugevad. HF on halogeenihapete nõrk erand."
+    },
+    {
+      q:"Ca(OH)2 on vees vaevu lahustuv. Kas ta on tugev või nõrk elektrolüüt?",
+      opts:["Nõrk, sest ta lahustub halvasti","Tugev, sest lahustunud osa laguneb täielikult ioonideks","Mitteelektrolüüt","Seda otsustab lahustuvustabel"],
+      answer:1,
+      why:"Lahustuvus ei ole tugevus. Ca(OH)2 on üks neljast tugevast alusest."
+    },
+    {
+      q:"Äädikhape CH3COOH lahustub veega igas vahekorras. Miks on ta ikkagi nõrk elektrolüüt?",
+      opts:["Sest ta ei lahustu piisavalt","Sest peaaegu kõik molekulid jäävad terveks ja ioone tekib vähe","Sest ta on sool","Sest ta ei sisalda vett"],
+      answer:1,
+      why:"Tugevus räägib ioonideks lagunemisest, mitte lahustumisest. Äädikhappes jääb enamik molekulideks."
+    },
+    {
+      q:"Miks BaSO4 lahuses pirn ei põle?",
+      opts:["Sest BaSO4 on nõrk elektrolüüt","Sest BaSO4 on lahustumatu ja lahuses on ioone peaaegu null","Sest BaSO4 on mitteelektrolüüt nagu suhkur","Sest baarium takistab elektrit"],
+      answer:1,
+      why:"BaSO4 on sool, aga lahustumatu. Ioone ei ole lahuses peaaegu üldse, seega voolu ei teki."
     },
 
     /* Dissotsiatsioonivõrrandid */
