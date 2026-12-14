@@ -38,33 +38,73 @@
     position:sticky;top:0;z-index:20;background:color-mix(in srgb, var(--bg) 88%, transparent);
     backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
   }
-  .nav-in{max-width:1080px;margin:0 auto;padding:10px 16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-  .nav-in a{
-    text-decoration:none;font-weight:700;font-size:.86rem;padding:9px 13px;border-radius:999px;
-    background:var(--chip);border:1px solid var(--line);min-height:36px;display:inline-flex;align-items:center;
+  .nav-in{max-width:1080px;margin:0 auto;padding:10px 16px;display:flex;gap:8px;flex-wrap:nowrap;align-items:stretch}
+  .nav-in a,.menu-btn{
+    text-decoration:none;font-weight:900;font-size:1.02rem;padding:12px 16px;border-radius:14px;
+    min-height:54px;display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    white-space:nowrap;line-height:1.1;
   }
-  .nav-in a:hover{background:var(--lime);color:var(--lime-ink)}
-  .nav-tag{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--muted);font-weight:600}
+  .nav-primary{flex:1.35 1 0;background:var(--lime);color:var(--lime-ink);border:2px solid var(--lime)}
+  .nav-secondary{flex:1 1 0;background:var(--surface2);color:var(--ink);border:2px solid var(--line)}
+  .nav-secondary:hover{border-color:var(--lime)}
+  .menu-btn{flex:0 0 auto;background:var(--bg);color:var(--ink);border:2px solid var(--line)}
+  .menu-btn[aria-expanded="true"]{border-color:var(--lime);color:var(--lime)}
+  .burger{display:inline-flex;flex-direction:column;gap:4px}
+  .burger i{display:block;width:18px;height:2.5px;border-radius:2px;background:currentColor}
+  @media(max-width:520px){
+    .nav-in{padding:8px 10px;gap:6px}
+    .nav-in a,.menu-btn{font-size:.94rem;padding:11px 9px;border-radius:12px;min-height:52px}
+  }
+  .menu-panel{border-top:1px solid var(--line);background:#050508}
+  .menu-panel[hidden]{display:none}
+  .menu-grid{
+    max-width:1080px;margin:0 auto;padding:12px 16px 16px;display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;
+  }
+  @media(max-width:760px){.menu-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:10px}}
+  .menu-grid a{
+    text-decoration:none;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;
+    padding:13px 14px;font-weight:800;display:flex;align-items:center;gap:10px;min-height:54px;min-width:0;
+  }
+  .menu-grid a:hover{border-color:var(--lime)}
+  .menu-grid .no{font-family:"IBM Plex Mono",monospace;font-weight:700;color:var(--lime);font-size:.85rem;flex:0 0 auto}
+  .menu-grid a.hot{background:var(--lime);color:var(--lime-ink);border-color:var(--lime)}
+  .menu-grid a.hot .no{color:var(--lime-ink)}
 
   /* hero */
   header{padding:34px 0 8px}
   .kicker{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:.8rem;color:var(--green2);text-transform:uppercase;letter-spacing:.08em}
   h1{font-size:clamp(2rem,6vw,3.6rem);line-height:1.02;margin:10px 0 12px;font-weight:900;letter-spacing:-.02em;max-width:16ch}
   h1 .hl{background:var(--lime);color:var(--lime-ink);padding:0 .18em;border-radius:.18em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-  .lede{font-size:1.08rem;color:var(--muted);max-width:62ch;margin:0 0 22px;font-weight:500}
+  .lede{font-size:1.08rem;color:var(--muted);max-width:62ch;margin:0 0 20px;font-weight:500}
+  .big-menu{display:grid;grid-template-columns:1.3fr 1fr;gap:10px;margin:0 0 12px}
+  @media(max-width:560px){.big-menu{grid-template-columns:minmax(0,1fr)}}
+  .big-btn{
+    text-decoration:none;border-radius:18px;padding:18px 20px;display:flex;
+    align-items:center;justify-content:space-between;gap:14px;min-height:76px;
+  }
+  .big-btn .t{font-size:1.4rem;font-weight:900;line-height:1.1;letter-spacing:-.01em}
+  .big-btn .d{font-weight:600;font-size:.95rem;margin-top:4px}
+  .big-btn .arrow{font-size:1.6rem;font-weight:900;flex:0 0 auto}
+  .big-btn.primary{background:var(--lime);color:var(--lime-ink);border:2px solid var(--lime)}
+  .big-btn.secondary{background:var(--surface2);color:var(--ink);border:2px solid var(--line)}
+  .big-btn.secondary .d{color:var(--muted)}
+  .big-btn.secondary:hover{border-color:var(--lime)}
   .map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
   .map a{
     text-decoration:none;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;
     padding:16px 14px;display:block;box-shadow:var(--shadow);min-width:0;overflow-wrap:anywhere;
   }
   .map a:hover{border-color:var(--green2)}
+  .map a.hot{background:color-mix(in srgb, var(--lime) 16%, var(--surface));border-color:var(--lime)}
+  .map a.hot .no{color:var(--lime)}
   .map .no{font-family:"IBM Plex Mono",monospace;font-weight:700;color:var(--green2);font-size:.8rem}
   .map .t{font-weight:800;font-size:1.02rem;margin:6px 0 4px;line-height:1.2}
   .map .d{color:var(--muted);font-size:.88rem;font-weight:500}
   @media(max-width:760px){.map{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
   @media(max-width:420px){.map{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.map .d{display:none}.map .t{font-size:.95rem}}
 
-  section{padding-top:44px;scroll-margin-top:70px}
+  section{padding-top:44px;scroll-margin-top:92px}
   .sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
   .sec-no{
     font-family:"IBM Plex Mono",monospace;font-weight:700;background:var(--lime);color:var(--lime-ink);
@@ -317,14 +357,23 @@
 
 <nav aria-label="Teemad">
   <div class="nav-in">
-    <a href="#elektroluudid">Elektrolüüdid</a>
-    <a href="#dissotsiatsioon">Dissotsiatsioon</a>
-    <a href="#klassid">Ainete klassid</a>
-    <a href="#happejaagid">Happejäägid</a>
-    <a href="#ioonid">Ioonid</a>
-    <a href="#test">Enesekontroll</a>
-    <a href="#tabel">Täida tabel</a>
-    <span class="nav-tag">õpik lk 83–92</span>
+    <a class="nav-primary" href="#tabel">Täida tabel ↓</a>
+    <a class="nav-secondary" href="#test">Enesekontroll</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel">
+      <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>Menüü
+    </button>
+  </div>
+  <div class="menu-panel" id="menuPanel" hidden>
+    <div class="menu-grid">
+      <a href="#elektroluudid"><span class="no">01</span>Elektrolüüdid ja otsustuspuu</a>
+      <a class="hot" href="#tabel"><span class="no">02</span>Täida tabel</a>
+      <a href="#dissotsiatsioon"><span class="no">03</span>Dissotsiatsioon</a>
+      <a href="#klassid"><span class="no">04</span>Oksiid, hape, alus, sool</a>
+      <a href="#happejaagid"><span class="no">05</span>Happejäägid</a>
+      <a href="#ioonid"><span class="no">06</span>Ioonid ja valemid</a>
+      <a href="#test"><span class="no">07</span>Enesekontroll</a>
+      <a href="#kontroll"><span class="no">08</span>Kontrollnimekiri</a>
+    </div>
   </div>
 </nav>
 
@@ -333,12 +382,26 @@
 <header>
   <div class="kicker">Keemia | homne tagasisidega töö</div>
   <h1>Kolm asja <span class="hl">selgeks</span> ja oled valmis</h1>
-  <p class="lede">Elektrolüüdid ja dissotsiatsioon, ainete klasside äratundmine valemi järgi ning nimetused. Lühidalt, näidetega, lõpus enesekontroll ja tabeli täitmine.</p>
+  <p class="lede">Elektrolüüdid ja dissotsiatsioon, ainete klasside äratundmine valemi järgi ning nimetused. Tabeli täitmine on kohe otsustuspuu järel, osa 02.</p>
+  <div class="big-menu">
+    <a class="big-btn primary" href="#tabel">
+      <span><span class="t">Täida tabel</span><span class="d" style="display:block">9 rida nagu töölehel, iga kord uued ained</span></span>
+      <span class="arrow" aria-hidden="true">↓</span>
+    </a>
+    <a class="big-btn secondary" href="#test">
+      <span><span class="t">Enesekontroll</span><span class="d" style="display:block">10 juhuslikku küsimust</span></span>
+      <span class="arrow" aria-hidden="true">↓</span>
+    </a>
+  </div>
   <div class="map">
     <a href="#elektroluudid"><div class="no">01</div><div class="t">Elektrolüüdid</div><div class="d">otsustuspuu: tugev, nõrk või mitteelektrolüüt</div></a>
-    <a href="#dissotsiatsioon"><div class="no">02</div><div class="t">Dissotsiatsioon</div><div class="d">võrrandid ja ioonid õigesti</div></a>
-    <a href="#klassid"><div class="no">03</div><div class="t">Oksiid, hape, alus, sool</div><div class="d">tunne valem ühe pilguga ära</div></a>
-    <a href="#test"><div class="no">04</div><div class="t">Enesekontroll</div><div class="d">10 juhuslikku küsimust, igal korral uued</div></a>
+    <a class="hot" href="#tabel"><div class="no">02</div><div class="t">Täida tabel</div><div class="d">valem, nimetus, aineklass, elektrolüüt</div></a>
+    <a href="#dissotsiatsioon"><div class="no">03</div><div class="t">Dissotsiatsioon</div><div class="d">võrrandid ja ioonid õigesti</div></a>
+    <a href="#klassid"><div class="no">04</div><div class="t">Oksiid, hape, alus, sool</div><div class="d">tunne valem ühe pilguga ära</div></a>
+    <a href="#happejaagid"><div class="no">05</div><div class="t">Happejäägid</div><div class="d">kloriid, sulfaat, silikaat ja teised</div></a>
+    <a href="#ioonid"><div class="no">06</div><div class="t">Ioonid ja valemid</div><div class="d">laengud ja valemi koostamine</div></a>
+    <a href="#test"><div class="no">07</div><div class="t">Enesekontroll</div><div class="d">10 juhuslikku küsimust, igal korral uued</div></a>
+    <a href="#kontroll"><div class="no">08</div><div class="t">Kontrollnimekiri</div><div class="d">viimase hetke ülevaade</div></a>
   </div>
 </header>
 
@@ -510,9 +573,34 @@
   <div class="warn" style="margin-top:14px">Lõks: tugev või nõrk ei tähenda kontsentreeritud või lahjendatud. Tugev tähendab ainult seda, kui täielikult aine ioonideks laguneb.</div>
 </section>
 
-<!-- 2 DISSOTSIATSIOON -->
+<!-- 2 TÄIDA TABEL -->
+<section id="tabel">
+  <div class="sec-head"><span class="sec-no">02</span><h2>Täida tabel</h2></div>
+  <p class="sec-sub">Täpselt nagu töölehel: igas reas on osa tabelist juba täidetud ja sina kirjutad puuduvad lahtrid ning valid aineklassi ja selle, kas aine on tugev, nõrk või mitteelektrolüüt. Valem kirjuta tavaliste numbritega, näiteks Ca(OH)2; nimetuses loeb ka rooma number, näiteks vask(II)hüdroksiid. Iga uus tabel loosib uued ained.</p>
+
+  <div class="ws" id="wsTable" role="table" aria-label="Täida tabel: aine valem, nimetus, aineklass ja elektrolüüt">
+    <div class="ws-row ws-head" role="row">
+      <div class="ws-cell" aria-hidden="true"></div>
+      <div class="ws-cell" role="columnheader">Aine valem</div>
+      <div class="ws-cell" role="columnheader">Nimetus</div>
+      <div class="ws-cell" role="columnheader">Aineklass</div>
+      <div class="ws-cell" role="columnheader">Elektrolüüt</div>
+    </div>
+    <div id="wsBody"></div>
+  </div>
+
+  <div class="ws-controls">
+    <button class="reset-btn" id="wsCheckBtn" type="button">Kontrolli tabelit</button>
+    <button class="reveal-btn" id="wsNewBtn" type="button">Uus tabel</button>
+    <span class="ws-score" id="wsScore" role="status" aria-live="polite"></span>
+  </div>
+
+  <div class="warn" style="margin-top:14px">Kõige olulisem lõks: alus lõpeb alati OH-ga. Kui OH-d ei ole ja valem ei alga H-ga, on metall koos happejäägiga sool, näiteks TlCl ja Fe<sub>2</sub>S<sub>3</sub> on mõlemad soolad. Oksiid ja orgaaniline aine, näiteks glükoos, on mitteelektrolüüdid, sest nad ise ioonideks ei dissotsieeru.</div>
+</section>
+
+<!-- 3 DISSOTSIATSIOON -->
 <section id="dissotsiatsioon">
-  <div class="sec-head"><span class="sec-no">02</span><h2>Dissotsiatsioonivõrrandid</h2></div>
+  <div class="sec-head"><span class="sec-no">03</span><h2>Dissotsiatsioonivõrrandid</h2></div>
   <p class="sec-sub">Dissotsiatsioon on aine lagunemine vees ioonideks. Kirjutad aine, noole ja ioonid koos laengutega.</p>
 
   <div class="grid2">
@@ -547,9 +635,9 @@
   </div>
 </section>
 
-<!-- 3 KLASSID -->
+<!-- 4 KLASSID -->
 <section id="klassid">
-  <div class="sec-head"><span class="sec-no">03</span><h2>Oksiid, hape, alus, sool</h2></div>
+  <div class="sec-head"><span class="sec-no">04</span><h2>Oksiid, hape, alus, sool</h2></div>
   <p class="sec-sub">Vaata valemit ja küsi: millega see algab ja millest see koosneb. Neli mustrit katavad peaaegu kõik.</p>
 
   <div class="grid2">
@@ -582,9 +670,9 @@
   <div class="warn" style="margin-top:14px">Lõksud: <span class="f">H<sub>2</sub>O</span> on oksiid, mitte hape. <span class="f">NH<sub>3</sub></span> ei ole alus, kuigi lahus on aluseline. <span class="f">CH<sub>3</sub>COOH</span> on hape, kuigi valem ei alga H-ga, sest H on lõpus COOH-rühmas.</div>
 </section>
 
-<!-- 4 HAPPEJÄÄGID -->
+<!-- 5 HAPPEJÄÄGID -->
 <section id="happejaagid">
-  <div class="sec-head"><span class="sec-no">04</span><h2>Happejääkide lõpud</h2></div>
+  <div class="sec-head"><span class="sec-no">05</span><h2>Happejääkide lõpud</h2></div>
   <p class="sec-sub">Happejääk on see osa happest, mis jääb alles, kui vesinik ära võtta. Lõpp ütleb, kas hapnikku on ja kui palju.</p>
 
   <div class="grid3">
@@ -645,9 +733,9 @@
   </div>
 </section>
 
-<!-- 5 IOONID -->
+<!-- 6 IOONID -->
 <section id="ioonid">
-  <div class="sec-head"><span class="sec-no">05</span><h2>Levinud ioonid ja valemi koostamine</h2></div>
+  <div class="sec-head"><span class="sec-no">06</span><h2>Levinud ioonid ja valemi koostamine</h2></div>
   <p class="sec-sub">Valemi koostamisel peab plusslaengute ja miinuslaengute summa olema null. Indeksid tulevad laengute ristamisest.</p>
 
   <div class="grid2">
@@ -696,9 +784,9 @@
   </div>
 </section>
 
-<!-- 6 TEST -->
+<!-- 7 TEST -->
 <section id="test">
-  <div class="sec-head"><span class="sec-no">06</span><h2>Enesekontroll</h2></div>
+  <div class="sec-head"><span class="sec-no">07</span><h2>Enesekontroll</h2></div>
   <p class="sec-sub">Igal avamisel loositakse sulle 10 uut küsimust suuremast pangast ja vastusevariandid segatakse samuti. Vali vastus, saad kohe teada, kas läks õigesti. Lõpus kolm võrrandit, mida kirjutad ise paberile ja siis kontrollid.</p>
 
   <div class="quiz-top">
@@ -717,31 +805,6 @@
 
   <h3 style="margin:28px 0 12px;font-size:1.25rem">Kirjuta ise, siis kontrolli</h3>
   <div id="writeTasks"></div>
-</section>
-
-<!-- 7 TÄIDA TABEL -->
-<section id="tabel">
-  <div class="sec-head"><span class="sec-no">07</span><h2>Täida tabel</h2></div>
-  <p class="sec-sub">Täpselt nagu töölehel: igas reas on osa tabelist juba täidetud ja sina kirjutad puuduvad lahtrid ning valid aineklassi ja selle, kas aine on tugev, nõrk või mitteelektrolüüt. Valem kirjuta tavaliste numbritega, näiteks Ca(OH)2; nimetuses loeb ka rooma number, näiteks vask(II)hüdroksiid. Iga uus tabel loosib uued ained.</p>
-
-  <div class="ws" id="wsTable" role="table" aria-label="Täida tabel: aine valem, nimetus, aineklass ja elektrolüüt">
-    <div class="ws-row ws-head" role="row">
-      <div class="ws-cell" aria-hidden="true"></div>
-      <div class="ws-cell" role="columnheader">Aine valem</div>
-      <div class="ws-cell" role="columnheader">Nimetus</div>
-      <div class="ws-cell" role="columnheader">Aineklass</div>
-      <div class="ws-cell" role="columnheader">Elektrolüüt</div>
-    </div>
-    <div id="wsBody"></div>
-  </div>
-
-  <div class="ws-controls">
-    <button class="reset-btn" id="wsCheckBtn" type="button">Kontrolli tabelit</button>
-    <button class="reveal-btn" id="wsNewBtn" type="button">Uus tabel</button>
-    <span class="ws-score" id="wsScore" role="status" aria-live="polite"></span>
-  </div>
-
-  <div class="warn" style="margin-top:14px">Kõige olulisem lõks: alus lõpeb alati OH-ga. Kui OH-d ei ole ja valem ei alga H-ga, on metall koos happejäägiga sool, näiteks TlCl ja Fe<sub>2</sub>S<sub>3</sub> on mõlemad soolad. Oksiid ja orgaaniline aine, näiteks glükoos, on mitteelektrolüüdid, sest nad ise ioonideks ei dissotsieeru.</div>
 </section>
 
 <!-- CHECKLIST -->
@@ -1849,6 +1912,27 @@
   document.getElementById("wsCheckBtn").addEventListener("click", checkTable);
   document.getElementById("wsNewBtn").addEventListener("click", renderTable);
   renderTable();
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  var btn = document.getElementById("menuBtn");
+  var panel = document.getElementById("menuPanel");
+  if (!btn || !panel) return;
+  function setOpen(open){
+    panel.hidden = !open;
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  btn.addEventListener("click", function(){
+    setOpen(panel.hidden);
+  });
+  panel.addEventListener("click", function(e){
+    if (e.target.closest("a")) setOpen(false);
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape") setOpen(false);
+  });
 })();
 </script>
 </body>
