@@ -271,6 +271,42 @@
   .final{display:none}
   .final.show{display:block}
 
+  /* worksheet table exercise */
+  .ws{border:1.5px solid var(--line);border-radius:18px;overflow:hidden;background:var(--surface)}
+  .ws-row{display:grid;grid-template-columns:38px minmax(0,1fr) minmax(0,1.3fr) minmax(0,.9fr) minmax(0,1.05fr)}
+  .ws-row + .ws-row{border-top:1px solid var(--line)}
+  .ws-head{background:var(--surface2);font-weight:800;font-size:.82rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+  .ws-cell{padding:12px 14px;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:6px}
+  .ws-cell + .ws-cell{border-left:1px solid var(--line)}
+  .ws-num{font-family:"IBM Plex Mono",monospace;font-weight:700;color:var(--muted);align-items:center}
+  .ws-given{font-weight:700;overflow-wrap:anywhere}
+  .ws-given.f{font-size:1.05rem}
+  .ws-cell input,.ws-cell select{
+    width:100%;min-height:44px;border-radius:11px;border:1.5px solid var(--line);
+    background:var(--bg);color:var(--ink);padding:10px 12px;font:inherit;font-size:1rem;font-weight:600;
+  }
+  .ws-cell input.formula-in{font-family:"IBM Plex Mono",ui-monospace,monospace}
+  .ws-cell input::placeholder{color:var(--muted);font-weight:500}
+  .ws-cell input:focus,.ws-cell select:focus{outline:2px solid var(--green2);outline-offset:1px;border-color:var(--green2)}
+  .ws-cell.ok input,.ws-cell.ok select{border-color:var(--green2);background:color-mix(in srgb, var(--lime) 22%, var(--bg))}
+  .ws-cell.bad input,.ws-cell.bad select{border-color:var(--red);background:color-mix(in srgb, var(--red) 12%, var(--bg))}
+  .ws-fix{display:none;font-size:.88rem;font-weight:700;overflow-wrap:anywhere}
+  .ws-fix.show{display:block}
+  .ws-cell.ok .ws-fix{color:var(--green)}
+  .ws-cell.bad .ws-fix{color:var(--red)}
+  .ws-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+  .ws-score{font-family:"IBM Plex Mono",monospace;font-weight:700}
+  @media(max-width:640px){
+    .ws-head{display:none}
+    .ws-row{grid-template-columns:38px minmax(0,1fr);padding:6px 0}
+    .ws-num{grid-row:1 / span 4;justify-content:flex-start;padding-top:16px}
+    .ws-cell + .ws-cell{border-left:none}
+    .ws-cell[data-label]::before{
+      content:attr(data-label);font-size:.74rem;font-weight:800;text-transform:uppercase;
+      letter-spacing:.05em;color:var(--muted);
+    }
+  }
+
   footer{margin-top:52px;border-top:1.5px solid var(--line);padding-top:20px;color:var(--muted);font-weight:500;font-size:.94rem}
   .checklist{display:grid;gap:10px}
   .checklist .item{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;font-weight:600}
@@ -287,6 +323,7 @@
     <a href="#happejaagid">Happejäägid</a>
     <a href="#ioonid">Ioonid</a>
     <a href="#test">Enesekontroll</a>
+    <a href="#tabel">Täida tabel</a>
     <span class="nav-tag">õpik lk 83–92</span>
   </div>
 </nav>
@@ -296,7 +333,7 @@
 <header>
   <div class="kicker">Keemia | homne tagasisidega töö</div>
   <h1>Kolm asja <span class="hl">selgeks</span> ja oled valmis</h1>
-  <p class="lede">Elektrolüüdid ja dissotsiatsioon, ainete klasside äratundmine valemi järgi ning nimetused. Lühidalt, näidetega, lõpus enesekontroll.</p>
+  <p class="lede">Elektrolüüdid ja dissotsiatsioon, ainete klasside äratundmine valemi järgi ning nimetused. Lühidalt, näidetega, lõpus enesekontroll ja tabeli täitmine.</p>
   <div class="map">
     <a href="#elektroluudid"><div class="no">01</div><div class="t">Elektrolüüdid</div><div class="d">otsustuspuu: tugev, nõrk või mitteelektrolüüt</div></a>
     <a href="#dissotsiatsioon"><div class="no">02</div><div class="t">Dissotsiatsioon</div><div class="d">võrrandid ja ioonid õigesti</div></a>
@@ -682,9 +719,34 @@
   <div id="writeTasks"></div>
 </section>
 
+<!-- 7 TÄIDA TABEL -->
+<section id="tabel">
+  <div class="sec-head"><span class="sec-no">07</span><h2>Täida tabel</h2></div>
+  <p class="sec-sub">Täpselt nagu töölehel: igas reas on osa tabelist juba täidetud ja sina kirjutad puuduvad lahtrid ning valid aineklassi ja selle, kas aine on tugev, nõrk või mitteelektrolüüt. Valem kirjuta tavaliste numbritega, näiteks Ca(OH)2; nimetuses loeb ka rooma number, näiteks vask(II)hüdroksiid. Iga uus tabel loosib uued ained.</p>
+
+  <div class="ws" id="wsTable" role="table" aria-label="Täida tabel: aine valem, nimetus, aineklass ja elektrolüüt">
+    <div class="ws-row ws-head" role="row">
+      <div class="ws-cell" aria-hidden="true"></div>
+      <div class="ws-cell" role="columnheader">Aine valem</div>
+      <div class="ws-cell" role="columnheader">Nimetus</div>
+      <div class="ws-cell" role="columnheader">Aineklass</div>
+      <div class="ws-cell" role="columnheader">Elektrolüüt</div>
+    </div>
+    <div id="wsBody"></div>
+  </div>
+
+  <div class="ws-controls">
+    <button class="reset-btn" id="wsCheckBtn" type="button">Kontrolli tabelit</button>
+    <button class="reveal-btn" id="wsNewBtn" type="button">Uus tabel</button>
+    <span class="ws-score" id="wsScore" role="status" aria-live="polite"></span>
+  </div>
+
+  <div class="warn" style="margin-top:14px">Kõige olulisem lõks: alus lõpeb alati OH-ga. Kui OH-d ei ole ja valem ei alga H-ga, on metall koos happejäägiga sool, näiteks TlCl ja Fe<sub>2</sub>S<sub>3</sub> on mõlemad soolad. Oksiid ja orgaaniline aine, näiteks glükoos, on mitteelektrolüüdid, sest nad ise ioonideks ei dissotsieeru.</div>
+</section>
+
 <!-- CHECKLIST -->
 <section id="kontroll">
-  <div class="sec-head"><span class="sec-no">07</span><h2>Viimase hetke kontrollnimekiri</h2></div>
+  <div class="sec-head"><span class="sec-no">08</span><h2>Viimase hetke kontrollnimekiri</h2></div>
   <p class="sec-sub">Kui oskad iga punkti ilma vaatamata öelda, oled valmis.</p>
   <div class="checklist">
     <div class="item"><span class="box" aria-hidden="true"></span><span>Käin otsustuspuu läbi: sool on tugev; hape on tugev ainult siis, kui ta on üks kuuest; alus on tugev ainult siis, kui ta on üks neljast; muu on mitteelektrolüüt</span></div>
@@ -1482,6 +1544,311 @@
     });
   }
   renderWriteTasks();
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Täida tabel ----------
+     Each entry: [formula, name, aineklass, altNames, altFormulas]
+     Elektrolüüt is derived with the decision-tree rules:
+     sool = tugev; 6 tugevat hapet = tugev, ülejäänud happed nõrgad;
+     NaOH, KOH, Ca(OH)2, Ba(OH)2 = tugev, ülejäänud alused nõrgad;
+     oksiid ja orgaaniline aine = mitteelektrolüüt. */
+  var BANK = [
+    /* happed */
+    ["HCl","vesinikkloriidhape","hape",["soolhape"]],
+    ["HBr","vesinikbromiidhape","hape"],
+    ["HI","vesinikjodiidhape","hape"],
+    ["HF","vesinikfluoriidhape","hape"],
+    ["H2S","divesiniksulfiidhape","hape",["vesiniksulfiidhape"]],
+    ["HNO3","lämmastikhape","hape"],
+    ["HNO2","lämmastikushape","hape",["lämmastishape"]],
+    ["H2SO4","väävelhape","hape"],
+    ["H2SO3","väävlishape","hape"],
+    ["H3PO4","fosforhape","hape"],
+    ["H2CO3","süsihape","hape"],
+    ["H2SiO3","ränihape","hape"],
+    ["HClO4","perkloorhape","hape"],
+    ["CH3COOH","äädikhape","hape",["etaanhape"],["C2H4O2"]],
+    /* alused */
+    ["NaOH","naatriumhüdroksiid","alus"],
+    ["KOH","kaaliumhüdroksiid","alus"],
+    ["Ca(OH)2","kaltsiumhüdroksiid","alus"],
+    ["Ba(OH)2","baariumhüdroksiid","alus"],
+    ["Mg(OH)2","magneesiumhüdroksiid","alus"],
+    ["Cu(OH)2","vask(II)hüdroksiid","alus"],
+    ["Fe(OH)2","raud(II)hüdroksiid","alus"],
+    ["Fe(OH)3","raud(III)hüdroksiid","alus"],
+    ["Al(OH)3","alumiiniumhüdroksiid","alus"],
+    ["Zn(OH)2","tsinkhüdroksiid","alus"],
+    ["NH4OH","ammooniumhüdroksiid","alus"],
+    ["LiOH","liitiumhüdroksiid","alus"],
+    /* soolad */
+    ["NaCl","naatriumkloriid","sool"],
+    ["KBr","kaaliumbromiid","sool"],
+    ["KI","kaaliumjodiid","sool"],
+    ["NaF","naatriumfluoriid","sool"],
+    ["TlCl","talliumkloriid","sool",["tallium(I)kloriid"]],
+    ["Fe2S3","raud(III)sulfiid","sool"],
+    ["PbSO3","plii(II)sulfit","sool"],
+    ["PbSO4","plii(II)sulfaat","sool"],
+    ["Na2SiO3","naatriumsilikaat","sool"],
+    ["Sr3(PO4)2","strontsiumfosfaat","sool"],
+    ["Fe2(SO4)3","raud(III)sulfaat","sool"],
+    ["CuSO4","vask(II)sulfaat","sool"],
+    ["CaCO3","kaltsiumkarbonaat","sool"],
+    ["K2CO3","kaaliumkarbonaat","sool"],
+    ["Na2CO3","naatriumkarbonaat","sool"],
+    ["KNO3","kaaliumnitraat","sool"],
+    ["NaNO3","naatriumnitraat","sool"],
+    ["CaCl2","kaltsiumkloriid","sool"],
+    ["MgCl2","magneesiumkloriid","sool"],
+    ["AlCl3","alumiiniumkloriid","sool"],
+    ["ZnSO4","tsinksulfaat","sool"],
+    ["K2SO4","kaaliumsulfaat","sool"],
+    ["Na2SO4","naatriumsulfaat","sool"],
+    ["CaSO4","kaltsiumsulfaat","sool"],
+    ["NH4Cl","ammooniumkloriid","sool"],
+    ["NH4NO3","ammooniumnitraat","sool"],
+    ["(NH4)2SO4","ammooniumsulfaat","sool"],
+    ["K3PO4","kaaliumfosfaat","sool"],
+    ["Ca3(PO4)2","kaltsiumfosfaat","sool"],
+    ["Al2(SO4)3","alumiiniumsulfaat","sool"],
+    ["FeCl3","raud(III)kloriid","sool"],
+    ["FeCl2","raud(II)kloriid","sool"],
+    ["CuCl2","vask(II)kloriid","sool"],
+    ["AgNO3","hõbenitraat","sool"],
+    ["NaHCO3","naatriumvesinikkarbonaat","sool",["söögisooda"]],
+    ["CaSiO3","kaltsiumsilikaat","sool"],
+    ["K2SiO3","kaaliumsilikaat","sool"],
+    ["Na2S","naatriumsulfiid","sool"],
+    ["ZnS","tsinksulfiid","sool"],
+    ["MgSO4","magneesiumsulfaat","sool"],
+    ["Ca(NO3)2","kaltsiumnitraat","sool"],
+    ["BaCl2","baariumkloriid","sool"],
+    ["SrCl2","strontsiumkloriid","sool"],
+    /* oksiidid */
+    ["CaO","kaltsiumoksiid","oksiid"],
+    ["MgO","magneesiumoksiid","oksiid"],
+    ["Na2O","naatriumoksiid","oksiid"],
+    ["K2O","kaaliumoksiid","oksiid"],
+    ["CO2","süsinikdioksiid","oksiid"],
+    ["CO","süsinikmonooksiid","oksiid",["vingugaas"]],
+    ["SO2","vääveldioksiid","oksiid"],
+    ["SO3","vääveltrioksiid","oksiid"],
+    ["Fe2O3","raud(III)oksiid","oksiid"],
+    ["FeO","raud(II)oksiid","oksiid"],
+    ["CuO","vask(II)oksiid","oksiid"],
+    ["Cu2O","vask(I)oksiid","oksiid"],
+    ["Al2O3","alumiiniumoksiid","oksiid"],
+    ["ZnO","tsinkoksiid","oksiid"],
+    ["PbO2","plii(IV)oksiid","oksiid"],
+    ["PbO","plii(II)oksiid","oksiid"],
+    ["SiO2","ränidioksiid","oksiid",["ränioksiid"]],
+    ["BaO","baariumoksiid","oksiid"],
+    ["NO2","lämmastikdioksiid","oksiid"],
+    ["H2O","vesi","oksiid",["vesinikoksiid"]],
+    /* orgaanilised ained, mitteelektrolüüdid */
+    ["C6H12O6","glükoos","orgaaniline aine"],
+    ["C2H5OH","etanool","orgaaniline aine",["etüülalkohol"],["CH3CH2OH","C2H6O"]],
+    ["C12H22O11","sahharoos","orgaaniline aine",["suhkur"]],
+    ["CH4","metaan","orgaaniline aine"]
+  ];
+
+  var STRONG_ACIDS = ["HCl","HBr","HI","HNO3","H2SO4","HClO4"];
+  var STRONG_BASES = ["NaOH","KOH","Ca(OH)2","Ba(OH)2"];
+
+  function electrolyteOf(entry){
+    var formula = entry[0], klass = entry[2];
+    if (klass === "sool") return "tugev";
+    if (klass === "hape") return STRONG_ACIDS.indexOf(formula) >= 0 ? "tugev" : "nõrk";
+    if (klass === "alus") return STRONG_BASES.indexOf(formula) >= 0 ? "tugev" : "nõrk";
+    return "mitteelektrolüüt";
+  }
+
+  function shuffle(arr){
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  /* Name check: case, spaces, parentheses and diacritics do not matter,
+     so "raud (III) sulfaat" and "raud(III)sulfaat" both pass. */
+  function normName(s){
+    return String(s).toLowerCase().normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]/g, "");
+  }
+  /* Formula check: plain typing like Fe2(SO4)3, unicode subscripts
+     and letter case are normalised away. */
+  var SUBS = {"₀":"0","₁":"1","₂":"2","₃":"3","₄":"4","₅":"5","₆":"6","₇":"7","₈":"8","₉":"9"};
+  function normFormula(s){
+    return String(s).replace(/[₀-₉]/g, function(c){ return SUBS[c]; })
+      .replace(/\s+/g, "").toLowerCase();
+  }
+  function formulaHTML(formula){
+    return formula.replace(/(\d+)/g, "<sub>$1</sub>");
+  }
+
+  var body = document.getElementById("wsBody");
+  var scoreEl = document.getElementById("wsScore");
+  var fields = [];
+  var checked = false;
+
+  function makeCell(label){
+    var cell = document.createElement("div");
+    cell.className = "ws-cell";
+    cell.setAttribute("role", "cell");
+    if (label) cell.setAttribute("data-label", label);
+    return cell;
+  }
+  function givenCell(label, text, isFormula){
+    var cell = makeCell(label);
+    var span = document.createElement("span");
+    span.className = "ws-given" + (isFormula ? " f" : "");
+    if (isFormula) span.innerHTML = formulaHTML(text);
+    else span.textContent = text;
+    cell.appendChild(span);
+    return cell;
+  }
+  function registerField(cell, el, answerDisplay, isCorrect){
+    var fix = document.createElement("span");
+    fix.className = "ws-fix";
+    cell.appendChild(fix);
+    var field = {cell: cell, el: el, fix: fix, answer: answerDisplay, isCorrect: isCorrect};
+    fields.push(field);
+    function clearState(){
+      cell.classList.remove("ok", "bad");
+      fix.classList.remove("show");
+      fix.textContent = "";
+      if (checked) scoreEl.textContent = "Vastust muudetud, kontrolli uuesti.";
+    }
+    el.addEventListener("input", clearState);
+    el.addEventListener("change", clearState);
+    return cell;
+  }
+  function inputCell(label, ariaLabel, placeholder, isFormula, answerDisplay, isCorrect){
+    var cell = makeCell(label);
+    var input = document.createElement("input");
+    input.type = "text";
+    input.placeholder = placeholder;
+    input.setAttribute("aria-label", ariaLabel);
+    input.setAttribute("autocomplete", "off");
+    input.setAttribute("autocapitalize", isFormula ? "characters" : "off");
+    input.setAttribute("spellcheck", "false");
+    if (isFormula) input.className = "formula-in";
+    cell.appendChild(input);
+    return registerField(cell, input, answerDisplay, isCorrect);
+  }
+  function selectCell(label, ariaLabel, placeholder, options, answer){
+    var cell = makeCell(label);
+    var select = document.createElement("select");
+    select.setAttribute("aria-label", ariaLabel);
+    var empty = document.createElement("option");
+    empty.value = "";
+    empty.textContent = placeholder;
+    select.appendChild(empty);
+    options.forEach(function(opt){
+      var o = document.createElement("option");
+      o.value = opt;
+      o.textContent = opt;
+      select.appendChild(o);
+    });
+    cell.appendChild(select);
+    return registerField(cell, select, answer, function(v){ return v === answer; });
+  }
+
+  function pickRows(){
+    var counts = {"hape":2, "alus":2, "sool":3, "oksiid":1, "orgaaniline aine":1};
+    var picked = [];
+    Object.keys(counts).forEach(function(klass){
+      var pool = shuffle(BANK.filter(function(e){ return e[2] === klass; }));
+      picked = picked.concat(pool.slice(0, counts[klass]));
+    });
+    return shuffle(picked);
+  }
+
+  function renderTable(){
+    body.innerHTML = "";
+    fields = [];
+    checked = false;
+    scoreEl.textContent = "";
+    /* Three rows give the formula, three give the name,
+       three give formula and name together. */
+    var modes = shuffle(["formula","formula","formula",
+                         "name","name","name",
+                         "both","both","both"]);
+    pickRows().forEach(function(entry, i){
+      var formula = entry[0], name = entry[1], klass = entry[2];
+      var altNames = entry[3] || [], altFormulas = entry[4] || [];
+      var mode = modes[i];
+      var rowNo = i + 1;
+
+      var row = document.createElement("div");
+      row.className = "ws-row";
+      row.setAttribute("role", "row");
+
+      var num = makeCell(null);
+      num.classList.add("ws-num");
+      num.textContent = rowNo + ".";
+      row.appendChild(num);
+
+      if (mode === "name"){
+        row.appendChild(inputCell("Aine valem", "Rida " + rowNo + ", aine valem",
+          "kirjuta valem", true, formula, function(v){
+            var n = normFormula(v);
+            if (!n) return false;
+            if (n === normFormula(formula)) return true;
+            return altFormulas.some(function(f){ return n === normFormula(f); });
+          }));
+      } else {
+        row.appendChild(givenCell("Aine valem", formula, true));
+      }
+
+      if (mode === "formula"){
+        row.appendChild(inputCell("Nimetus", "Rida " + rowNo + ", nimetus",
+          "kirjuta nimetus", false, name, function(v){
+            var n = normName(v);
+            if (!n) return false;
+            if (n === normName(name)) return true;
+            return altNames.some(function(a){ return n === normName(a); });
+          }));
+      } else {
+        row.appendChild(givenCell("Nimetus", name, false));
+      }
+
+      row.appendChild(selectCell("Aineklass", "Rida " + rowNo + ", aineklass",
+        "vali klass", ["hape","alus","sool","oksiid","orgaaniline aine"], klass));
+      row.appendChild(selectCell("Elektrolüüt", "Rida " + rowNo + ", elektrolüüt",
+        "vali", ["tugev","nõrk","mitteelektrolüüt"], electrolyteOf(entry)));
+
+      body.appendChild(row);
+    });
+  }
+
+  function checkTable(){
+    var right = 0;
+    fields.forEach(function(field){
+      var ok = field.isCorrect(field.el.value);
+      field.cell.classList.toggle("ok", ok);
+      field.cell.classList.toggle("bad", !ok);
+      field.fix.classList.add("show");
+      field.fix.textContent = ok ? "✓ õige" : "õige: " + field.answer;
+      if (ok) right++;
+    });
+    checked = true;
+    scoreEl.textContent = right + " / " + fields.length + " lahtrit õige" +
+      (right === fields.length ? ". Kõik õige, võta uus tabel." : ". Paranda punased ja kontrolli uuesti.");
+  }
+
+  document.getElementById("wsCheckBtn").addEventListener("click", checkTable);
+  document.getElementById("wsNewBtn").addEventListener("click", renderTable);
+  renderTable();
 })();
 </script>
 </body>
